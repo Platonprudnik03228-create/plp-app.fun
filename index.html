@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PLP — музыка, фильмы, чаты и истории в одном месте</title>
+<meta name="description" content="PLP: музыка, фильмы и сериалы, чаты, звонки, истории и вспышки — в одном приложении. Открой в браузере или скачай.">
+<meta name="theme-color" content="#070905">
+<link rel="icon" type="image/png" href="brand/favicon.png">
+<link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
+<meta property="og:title" content="PLP">
+<meta property="og:description" content="Музыка, фильмы, чаты, звонки и истории — в одном месте.">
+<meta property="og:image" content="https://plp-app.fun/brand/plp-512.png">
+<style>
+  :root { --bg:#070905; --card:#11150c; --line:#24301a; --lime:#c4ff6b; --lime2:#9dff1f; --fg:#eef6e4; --dim:#93a184; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { -webkit-text-size-adjust:100%; }
+  body { background:var(--bg); color:var(--fg); font:16px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Display", Inter, system-ui, sans-serif; overflow-x:hidden; }
+  a { color:inherit; text-decoration:none; }
+  /* soft living lights behind everything, like PLP's live wallpapers */
+  .bg { position:fixed; inset:0; z-index:-1; overflow:hidden; }
+  .bg i { position:absolute; border-radius:50%; filter:blur(70px); opacity:.30; background:var(--lime2); animation:drift 26s ease-in-out infinite alternate; }
+  .bg i:nth-child(1){ width:46vmax; height:46vmax; left:-14vmax; top:-12vmax; }
+  .bg i:nth-child(2){ width:36vmax; height:36vmax; right:-12vmax; top:28vh; background:#5fdc3a; animation-duration:32s; opacity:.22; }
+  .bg i:nth-child(3){ width:30vmax; height:30vmax; left:20vw; bottom:-16vmax; background:#d8ff9a; animation-duration:38s; opacity:.16; }
+  @keyframes drift { 0%{ transform:translate(0,0) scale(1); } 50%{ transform:translate(6vw,4vh) scale(1.08); } 100%{ transform:translate(-4vw,8vh) scale(.95); } }
+  @media (prefers-reduced-motion: reduce) { .bg i { animation:none; } .mark { animation:none !important; } }
+
+  header { display:flex; align-items:center; justify-content:space-between; max-width:1100px; margin:0 auto; padding:22px 24px; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:900; font-size:22px; letter-spacing:.5px; }
+  .brand img { width:34px; height:34px; border-radius:9px; }
+  nav a { margin-left:22px; color:var(--dim); font-weight:700; font-size:15px; transition:color .2s; }
+  nav a:hover { color:var(--lime); }
+
+  .hero { max-width:1100px; margin:0 auto; padding:56px 24px 40px; text-align:center; }
+  .mark { width:150px; height:150px; margin:0 auto 28px; border-radius:50%; padding:4px;
+          background:conic-gradient(var(--lime), rgba(196,255,107,.12), var(--lime), rgba(196,255,107,.12), var(--lime));
+          animation:spin 7s linear infinite; box-shadow:0 0 60px rgba(196,255,107,.35); }
+  .mark > div { width:100%; height:100%; border-radius:50%; background:var(--bg); display:flex; align-items:center; justify-content:center; animation:spin 7s linear infinite reverse; }
+  .mark img { width:72%; height:72%; filter:drop-shadow(0 0 14px rgba(196,255,107,.45)); }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  h1 { font-size:clamp(40px, 7vw, 76px); line-height:1.02; font-weight:900; letter-spacing:-1.5px; }
+  h1 span { color:var(--lime); text-shadow:0 0 30px rgba(196,255,107,.35); }
+  .sub { margin:18px auto 0; max-width:620px; color:var(--dim); font-size:19px; font-weight:600; }
+  .cta { display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:34px; }
+  .btn { display:inline-flex; align-items:center; gap:10px; padding:16px 26px; border-radius:999px; font-weight:900; font-size:17px; transition:transform .15s ease, box-shadow .2s; }
+  .btn:active { transform:scale(.96); }
+  .btn.main { background:var(--lime); color:#0a0d06; box-shadow:0 10px 40px rgba(196,255,107,.30); }
+  .btn.main:hover { box-shadow:0 12px 56px rgba(196,255,107,.45); }
+  .btn.ghost { border:1.5px solid rgba(196,255,107,.45); color:var(--lime); background:rgba(196,255,107,.06); }
+  .btn svg { width:20px; height:20px; }
+
+  section { max-width:1100px; margin:0 auto; padding:56px 24px; }
+  h2 { font-size:clamp(28px, 4vw, 40px); font-weight:900; letter-spacing:-.5px; text-align:center; }
+  .lead { text-align:center; color:var(--dim); margin-top:8px; font-weight:600; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:14px; margin-top:30px; }
+  .card { background:linear-gradient(180deg, rgba(196,255,107,.06), rgba(196,255,107,.015)); border:1px solid var(--line); border-radius:24px; padding:22px; transition:transform .2s, border-color .2s; }
+  .card:hover { transform:translateY(-3px); border-color:rgba(196,255,107,.4); }
+  .ico { width:46px; height:46px; border-radius:50%; background:rgba(196,255,107,.12); display:flex; align-items:center; justify-content:center; margin-bottom:14px; }
+  .ico svg { width:24px; height:24px; stroke:var(--lime); fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .card b { display:block; font-size:18px; font-weight:900; margin-bottom:4px; }
+  .card p { color:var(--dim); font-size:14.5px; font-weight:600; }
+
+  .dl { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:14px; margin-top:30px; }
+  .plat { display:flex; align-items:center; gap:16px; padding:20px; border-radius:24px; border:1px solid var(--line); background:var(--card); transition:border-color .2s, transform .2s; }
+  a.plat:hover { border-color:rgba(196,255,107,.5); transform:translateY(-2px); }
+  .plat svg { width:36px; height:36px; fill:var(--lime); flex:none; }
+  .plat b { display:block; font-size:17px; font-weight:900; }
+  .plat small { color:var(--dim); font-weight:700; font-size:13.5px; }
+  .plat.soon { opacity:.6; }
+
+  .pro { text-align:center; border:1.5px solid rgba(196,255,107,.45); border-radius:30px; padding:40px 24px;
+         background:radial-gradient(120% 140% at 50% 0%, rgba(196,255,107,.16), rgba(196,255,107,.02) 60%); }
+  .price { font-size:52px; font-weight:900; color:var(--lime); margin-top:10px; }
+  .price small { font-size:18px; color:var(--dim); }
+  .perks { list-style:none; display:inline-block; text-align:left; margin:18px auto 24px; }
+  .perks li { padding:5px 0 5px 30px; position:relative; font-weight:700; }
+  .perks li::before { content:""; position:absolute; left:4px; top:12px; width:12px; height:7px; border-left:3px solid var(--lime); border-bottom:3px solid var(--lime); transform:rotate(-45deg); }
+  .fine { color:var(--dim); font-size:13.5px; font-weight:600; max-width:560px; margin:14px auto 0; }
+
+  footer { max-width:1100px; margin:0 auto; padding:40px 24px 60px; color:var(--dim); font-size:14px; display:flex; flex-wrap:wrap; gap:18px; justify-content:space-between; border-top:1px solid var(--line); }
+  footer a:hover { color:var(--lime); }
+  @media (max-width:640px) { nav a:not(.keep) { display:none; } .hero { padding-top:30px; } }
+</style>
+</head>
+<body>
+<div class="bg"><i></i><i></i><i></i></div>
+
+<header>
+  <a class="brand" href="./"><img src="brand/apple-touch-icon.png" alt="">PLP</a>
+  <nav>
+    <a href="#features">Возможности</a>
+    <a href="#pro">PLP Pro</a>
+    <a href="#download">Скачать</a>
+    <a class="keep" href="app/" style="color:var(--lime)">Открыть</a>
+  </nav>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="mark"><div><img src="brand/plp-mark.png" alt="PLP"></div></div>
+    <h1>Всё твоё —<br><span>в одном PLP</span></h1>
+    <p class="sub">Музыка, фильмы и сериалы, чаты и звонки, истории и вспышки. Одно приложение — на телефоне, компьютере и прямо в браузере.</p>
+    <div class="cta">
+      <a class="btn main" href="app/"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg>Открыть PLP в браузере</a>
+      <a class="btn ghost" href="#download">Скачать приложение</a>
+    </div>
+  </div>
+
+  <section id="features">
+    <h2>Что внутри</h2>
+    <p class="lead">Всё, что ты делаешь каждый день, без прыжков между приложениями</p>
+    <div class="grid">
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div><b>Музыка</b><p>Песни, альбомы и подборки. Свечение обложки бьётся в такт басу, текст песен — прямо в плеере.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="3"/><path d="M8 21h8"/></svg></div><b>Фильмы и сериалы</b><p>Найди, что посмотреть, и продолжай с той же минуты — на телефоне, компьютере или телевизоре.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div><b>Чаты</b><p>Сообщения, кружочки, голосовые и живые обои. Удалить у себя или у обоих — и вернуть, если передумал.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></div><b>Звонки</b><p>Голосовые и видеозвонки. На iPhone звонок звучит твоей мелодией из настроек телефона.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg></div><b>Истории</b><p>Фото и видео на 24 часа, музыка и текст песни поверх, просмотры и реакции.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><b>Вспышки</b><p>Короткие видео лентой. Два пальца — приблизить и разглядеть всё без лишних кнопок.</p></div>
+    </div>
+  </section>
+
+  <section id="pro">
+    <div class="pro">
+      <h2>PLP Pro</h2>
+      <div class="price">9,33 € <small>/ месяц</small></div>
+      <p style="font-weight:800">Первый месяц — бесплатно</p>
+      <ul class="perks">
+        <li>Смотреть вместе с другом — с той же секунды</li>
+        <li>Живые обои чатов и особые цвета</li>
+        <li>Кто смотрел твои истории</li>
+        <li>Итоги месяца и безлимитный «Подбери мне вечер»</li>
+        <li>Значок Pro у имени</li>
+      </ul>
+      <div><a class="btn main" href="app/">Попробовать в PLP</a></div>
+      <p class="fine">Бесплатно 30 дней, затем 9,33 € в месяц (с НДС), пока не отменишь. Отменить можно в любой момент в профиле — до конца пробного месяца ничего не спишется. Перед первым списанием придёт напоминание.</p>
+    </div>
+  </section>
+
+  <section id="download">
+    <h2>Скачать PLP</h2>
+    <p class="lead">Или просто открой в браузере — ничего ставить не нужно</p>
+    <div class="dl">
+      <a class="plat" href="app/"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-3a15.7 15.7 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8zM12 4a14 14 0 0 1 1.9 4h-3.8A14 14 0 0 1 12 4zM4.3 14a8.2 8.2 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4zm.8 2h3a15.7 15.7 0 0 0 1.4 3.6A8 8 0 0 1 5.1 16zm3-8h-3a8 8 0 0 1 4.4-3.6A15.7 15.7 0 0 0 8.1 8zM12 20a14 14 0 0 1-1.9-4h3.8A14 14 0 0 1 12 20zm2.3-6H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4zm.2 5.6a15.7 15.7 0 0 0 1.4-3.6h3a8 8 0 0 1-4.4 3.6zM16.3 14a16.5 16.5 0 0 0 0-4h3.4a8.2 8.2 0 0 1 0 4z"/></svg><div><b>В браузере</b><small>Любой компьютер и телефон</small></div></a>
+      <div class="plat soon"><svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.5 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9s-2-.9-3.3-.9A4.9 4.9 0 0 0 3.7 9.5c-1.8 3.1-.5 7.6 1.3 10.1.8 1.2 1.8 2.6 3.1 2.5 1.3 0 1.7-.8 3.3-.8s2 .8 3.3.8 2.2-1.2 3-2.5a10.7 10.7 0 0 0 1.4-2.8 4.3 4.3 0 0 1-2.7-4.2zM14 5.1A4.4 4.4 0 0 0 15 1.9a4.5 4.5 0 0 0-2.9 1.5 4.2 4.2 0 0 0-1.1 3.1A3.7 3.7 0 0 0 14 5.1z"/></svg><div><b>iPhone</b><small>Скоро в App Store</small></div></div>
+      <div class="plat soon"><svg viewBox="0 0 24 24"><path d="M4 5h16a1 1 0 0 1 1 1v10H3V6a1 1 0 0 1 1-1zm-3 13h22v1a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1z"/></svg><div><b>Mac</b><small>Скоро</small></div></div>
+      <div class="plat soon"><svg viewBox="0 0 24 24"><path d="M7.2 9.5h9.6v8.2a1.3 1.3 0 0 1-1.3 1.3h-.9v2.5a1.2 1.2 0 0 1-2.4 0V19h-.4v2.5a1.2 1.2 0 0 1-2.4 0V19h-.9a1.3 1.3 0 0 1-1.3-1.3zM5.3 9.4a1.2 1.2 0 0 1 1.2 1.2v5a1.2 1.2 0 0 1-2.4 0v-5a1.2 1.2 0 0 1 1.2-1.2zm13.4 0a1.2 1.2 0 0 1 1.2 1.2v5a1.2 1.2 0 0 1-2.4 0v-5a1.2 1.2 0 0 1 1.2-1.2zM15.2 4.1l1-1.5a.2.2 0 0 0-.3-.2l-1 1.6a6 6 0 0 0-5.8 0l-1-1.6a.2.2 0 0 0-.3.2l1 1.5a5 5 0 0 0-2.6 4.4h11.6a5 5 0 0 0-2.6-4.4zM9.6 6.6a.5.5 0 1 1 .5-.5.5.5 0 0 1-.5.5zm4.8 0a.5.5 0 1 1 .5-.5.5.5 0 0 1-.5.5z"/></svg><div><b>Android</b><small>Скоро</small></div></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>© PLP · Платон Прудник</span>
+  <span><a href="mailto:support@plp-shop.com">Поддержка</a></span>
+</footer>
+</body>
+</html>
